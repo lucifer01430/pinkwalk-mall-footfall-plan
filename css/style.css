@@ -884,3 +884,35 @@ td:first-child {
     }
   }
 }
+
+html:has(.intro[open]) {
+  overflow: hidden;
+}
+.intro {
+  width: min(480px, 92vw);
+  padding: clamp(20px, 5vw, 32px);
+  border: none;
+  border-top: 6px solid var(--pink);
+  border-radius: 18px;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 20px 60px #2b061840;
+}
+.intro::backdrop {
+  background: #210615a6;
+}
+.intro h2 {
+  font-size: 30px;
+}
+.intro p {
+  margin: 16px 0;
+}
+#intro-note {
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--tint);
+  font-size: 16px;
+}
+.intro button {
+  width: 100%;
+}

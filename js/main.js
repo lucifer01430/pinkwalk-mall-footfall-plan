@@ -1,3 +1,5 @@
+document.getElementById("intro").showModal?.();
+
 {
   const URL_DEMO =
     "https://claude.ai/artifact/1tUef5JZYE7DY3jFCqZzhP#demo";
