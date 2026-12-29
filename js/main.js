@@ -432,3 +432,14 @@
   if (hot && hot.ready) hot.ready(boot);
   if (location.hash === "#demo") $("demo").scrollIntoView();
 }
+
+if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("reveal");
+      observer.unobserve(entry.target);
+    }
+  });
+  document.querySelectorAll("section .in").forEach((section) => observer.observe(section));
+}
