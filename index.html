@@ -1,0 +1,1619 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PINKWALK footfall plan</title>
+    <meta
+      name="claude:search"
+      content="A client proposal with a clickable demo for PINKWALK mall in Jagatpura: QR coupons for newspaper flyers, college outreach and social media check-ins. The viewer claims a coupon, redeems it as mall staff and watches scans, registrations, redemptions and footfall change by source and person. Includes a footfall estimator, build list and open decisions. Pink and marigold look. Also: coupon system pitch, QR campaign prototype."
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;700&display=swap"
+    />
+    <style>
+      /* Jaipur pink field, plum ink, marigold as the one accent */
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#fff, #1d0712);
+        --ink: light-dark(#2b0618, #ffeaf2);
+        --soft: light-dark(#6d4457, #d3a5b8);
+        --pink: light-dark(#ff74a6, #8c1248);
+        --tint: light-dark(#ffe6ef, #33101f);
+        --line: light-dark(#f0bfd1, #5b2438);
+        --gold: #ffc61a;
+        --deep: light-dark(#c2145a, #ff86b1);
+        --btn: light-dark(#2b0618, #ffeaf2);
+        --btnt: light-dark(#fff, #2b0618);
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 12px;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          17px/1.5 Mukta,
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      h1,
+      h2,
+      h3,
+      .n {
+        font-family: "Baloo 2", Mukta, sans-serif;
+        line-height: 1.08;
+        margin: 0;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(36px, 5.4vw, 56px);
+        font-weight: 800;
+      }
+      h2 {
+        font-size: clamp(29px, 3.6vw, 40px);
+        font-weight: 700;
+      }
+      h3 {
+        font-size: 21px;
+        font-weight: 700;
+      }
+      p {
+        margin: 0;
+        max-width: 62ch;
+      }
+      .band {
+        padding: clamp(40px, 6vw, 76px) max(5vw, 16px);
+      }
+      .in {
+        max-width: 1180px;
+        margin: auto;
+      }
+      .lead {
+        font-size: 18px;
+        margin-top: 12px;
+      }
+      .small {
+        font-size: 14px;
+        color: var(--soft);
+      }
+      button,
+      .btn {
+        font:
+          700 16px/1.2 Mukta,
+          sans-serif;
+        min-height: 46px;
+        padding: 12px 20px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--btn);
+        color: var(--btnt);
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      :focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 2px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <style>
+      .hero {
+        background: var(--pink);
+        overflow: hidden;
+      }
+      .hero .in {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        gap: clamp(24px, 5vw, 64px);
+        align-items: center;
+      }
+      .hero .btn {
+        margin-top: 24px;
+      }
+      .paper {
+        position: relative;
+        aspect-ratio: 1/0.86;
+        max-width: 560px;
+        width: 100%;
+        margin: auto;
+      }
+      .paper > svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      .fly {
+        position: absolute;
+        left: 43%;
+        top: 15%;
+        width: 49%;
+        aspect-ratio: 0.7;
+        background: var(--gold);
+        color: #2b0618;
+        transform: rotate(5deg);
+        padding: 5% 5% 4%;
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        box-shadow: -10px 14px 0 #2b061833;
+        text-decoration: none;
+      }
+      .fly b {
+        font:
+          800 clamp(17px, 2.7vw, 27px)/1 "Baloo 2",
+          sans-serif;
+      }
+      .fly span {
+        font-weight: 700;
+        font-size: clamp(13px, 1.5vw, 16px);
+        line-height: 1.2;
+        margin: 5px 0 8px;
+      }
+      .fly .qr {
+        background: #fff;
+        padding: 5%;
+        margin: auto;
+        width: 88%;
+      }
+      .qr svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .fly i {
+        font-style: normal;
+        font-size: 13px;
+        line-height: 1.2;
+        margin-top: 7px;
+        font-weight: 500;
+      }
+      @media (max-width: 680px) {
+        .hero .in {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .fly b {
+          font-size: 21px;
+        }
+      }
+    </style>
+    <header class="band hero">
+      <div class="in">
+        <div>
+          <h1>Turn every PINKWALK flyer into a mall visit you can count</h1>
+          <p class="lead">
+            A flyer today ends when the newspaper is thrown away. Add a QR code
+            and it becomes a coupon that works only inside the mall, only once,
+            and tells you exactly which activity brought the visitor.
+          </p>
+          <a class="btn" href="#demo">Try the working demo</a>
+        </div>
+        <div class="paper">
+          <svg viewBox="0 0 560 480" aria-hidden="true">
+            <path
+              d="M30 92 400 40 446 418 74 466Z"
+              fill="#2b0618"
+              opacity=".2"
+            />
+            <path d="M18 70 392 26 432 404 56 448Z" fill="#fbf7f3" />
+            <path d="M18 70 392 26 395 52 21 97Z" fill="#fff" />
+            <path d="M56 448 432 404 430 390 54 433Z" fill="#d9cfd0" />
+            <g transform="rotate(-6.7 60 100)" fill="#2b0618">
+              <text
+                x="44"
+                y="118"
+                font-family="Baloo 2,sans-serif"
+                font-weight="800"
+                font-size="31"
+              >
+                Jagatpura Morning
+              </text>
+              <path d="M44 130h340v3H44z" />
+              <path d="M44 148h150v13H44zM44 168h118v13H44z" />
+              <g opacity=".32">
+                <path
+                  d="M44 198h150v5H44zM44 211h150v5H44zM44 224h142v5H44zM44 237h150v5H44zM44 250h128v5H44z"
+                />
+                <path
+                  d="M44 368h150v5H44zM44 381h146v5H44zM44 394h150v5H44zM44 407h104v5H44z"
+                />
+              </g>
+              <path d="M44 270h150v84H44z" fill="#e9a5bd" />
+              <path
+                d="M44 354v-34l22-16 20 16v-30h38v24l22-20 26 24h22v36z"
+                fill="#b34a72"
+              />
+              <circle cx="168" cy="288" r="9" fill="#ffc61a" />
+            </g>
+          </svg>
+          <a
+            class="fly"
+            href="#demo"
+            aria-label="Sample flyer with QR code. Opens the demo"
+            ><b>PINKWALK</b><span>₹200 off your next visit</span>
+            <div class="qr" id="heroqr"></div>
+            <i>Scan, claim, show at the mall</i></a
+          >
+        </div>
+      </div>
+    </header>
+
+    <style>
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 22px 0;
+      }
+      .tabs button {
+        background: var(--tint);
+        color: var(--ink);
+      }
+      .tabs button[aria-pressed="true"] {
+        background: var(--btn);
+        color: var(--btnt);
+      }
+      .demo {
+        display: grid;
+        grid-template-columns: 340px minmax(0, 1fr);
+        gap: clamp(24px, 5vw, 68px);
+        align-items: start;
+      }
+      .roles {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin-bottom: 12px;
+        border: 2px solid var(--btn);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .roles button {
+        border-radius: 0;
+        background: none;
+        color: var(--ink);
+        padding: 8px;
+        font-size: 15px;
+      }
+      .roles button[aria-pressed="true"] {
+        background: var(--btn);
+        color: var(--btnt);
+      }
+      .phone {
+        background: #2b0618;
+        border-radius: 38px;
+        padding: 11px;
+        box-shadow: inset 0 0 0 2px #6d4457;
+      }
+      .scr {
+        background: #fff;
+        color: #2b0618;
+        color-scheme: light;
+        border-radius: 28px;
+        height: 560px;
+        overflow: auto;
+        display: flex;
+        flex-direction: column;
+      }
+      .top {
+        background: #ff74a6;
+        padding: 16px 20px;
+        font:
+          800 20px/1.1 "Baloo 2",
+          sans-serif;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .top small {
+        font:
+          500 14px Mukta,
+          sans-serif;
+      }
+      .staff .top {
+        background: #2b0618;
+        color: #fff;
+        border-bottom: 1px solid #6d4457;
+      }
+      .bd {
+        padding: 18px 20px 20px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .bd button {
+        background: #2b0618;
+        color: #fff;
+        width: 100%;
+        margin-top: auto;
+      }
+      .bd button + button,
+      .bd .alt {
+        background: #ffe6ef;
+        color: #2b0618;
+        margin-top: 0;
+      }
+      .bd label {
+        font-weight: 500;
+        font-size: 15px;
+        display: block;
+      }
+      .bd input,
+      .bd select {
+        display: block;
+        width: 100%;
+        font:
+          16px Mukta,
+          sans-serif;
+        height: 46px;
+        border: 1.5px solid #b98a9d;
+        border-radius: 9px;
+        padding: 0 12px;
+        margin-top: 4px;
+        background: #fff;
+        color: #2b0618;
+      }
+      .bd .ck {
+        display: flex;
+        gap: 10px;
+        font-size: 14px;
+        line-height: 1.35;
+        color: #6d4457;
+        font-weight: 400;
+      }
+      .bd .ck input {
+        width: 20px;
+        height: 20px;
+        margin: 0;
+        flex: none;
+        accent-color: #c2145a;
+      }
+      .poster {
+        background: #ffc61a;
+        margin: 0;
+        padding: 18px;
+        text-align: center;
+        border-radius: 6px;
+      }
+      .poster .qr {
+        background: #fff;
+        padding: 12px;
+        width: 176px;
+        margin: 12px auto 8px;
+      }
+      .cpn {
+        background: #ffc61a;
+        border-radius: 14px;
+        text-align: center;
+        overflow: hidden;
+      }
+      .cpn > div {
+        padding: 14px 16px;
+      }
+      .cpn > div + div {
+        border-top: 3px dashed #2b0618;
+      }
+      .cpn .qr {
+        background: #fff;
+        padding: 9px;
+        width: 142px;
+        margin: 0 auto 8px;
+      }
+      .cpn strong {
+        font:
+          700 20px "Baloo 2",
+          sans-serif;
+      }
+      .off {
+        font:
+          800 25px/1.1 "Baloo 2",
+          sans-serif;
+      }
+      .g {
+        color: #6d4457;
+        font-size: 15px;
+      }
+      .otp {
+        display: flex;
+        gap: 9px;
+      }
+      .otp b {
+        flex: 1;
+        font:
+          700 26px/56px "Baloo 2",
+          sans-serif;
+        text-align: center;
+        background: #ffe6ef;
+        border-radius: 9px;
+      }
+      .res {
+        border-radius: 14px;
+        padding: 22px 18px;
+        text-align: center;
+      }
+      .ok {
+        background: #ffc61a;
+      }
+      .no {
+        background: #c2145a;
+        color: #fff;
+      }
+      .stp {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .stp span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .bd .stp button {
+        width: 46px;
+        margin: 0;
+        padding: 0;
+        font-size: 22px;
+        background: #ffe6ef;
+        color: #2b0618;
+      }
+      .stp b {
+        font:
+          700 24px "Baloo 2",
+          sans-serif;
+        width: 34px;
+        text-align: center;
+      }
+      .post {
+        border: 1.5px solid #f0bfd1;
+        border-radius: 12px;
+        overflow: hidden;
+        font-size: 15px;
+      }
+      .post svg {
+        display: block;
+        width: 100%;
+      }
+      .post p {
+        padding: 9px 12px;
+      }
+      .why {
+        background: var(--tint);
+        padding: 18px 20px;
+        border-radius: 14px;
+        min-height: 118px;
+      }
+      .why p {
+        margin-top: 5px;
+      }
+      .fun {
+        margin-top: 26px;
+      }
+      .fun h3 {
+        margin-bottom: 12px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 165px minmax(0, 1fr) 62px;
+        gap: 12px;
+        align-items: center;
+        margin: 9px 0;
+      }
+      .row div {
+        background: var(--tint);
+        height: 34px;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .row i {
+        display: block;
+        height: 100%;
+        background: var(--pink);
+        transition: width 0.4s;
+      }
+      .row:last-child i {
+        background: var(--gold);
+      }
+      .row .n {
+        font-size: 26px;
+        font-weight: 700;
+        text-align: right;
+      }
+      .tot {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-top: 20px;
+        padding-top: 18px;
+        border-top: 2px solid var(--line);
+      }
+      .tot .n {
+        flex: none;
+        font-size: 52px;
+        font-weight: 800;
+        color: var(--deep);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 16px;
+      }
+      th {
+        font-weight: 500;
+        color: var(--soft);
+        font-size: 14px;
+      }
+      th,
+      td {
+        text-align: right;
+        padding: 8px 0 8px 8px;
+        border-top: 1px solid var(--line);
+      }
+      thead th {
+        border: 0;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+        padding-left: 0;
+      }
+      #src {
+        margin-top: 18px;
+      }
+      .ppl {
+        margin-top: 36px;
+      }
+      .ppl h3 {
+        margin-bottom: 8px;
+      }
+      .ppl td {
+        text-align: left;
+        vertical-align: top;
+        line-height: 1.35;
+      }
+      .ppl th {
+        text-align: left;
+      }
+      .ppl td b {
+        font-weight: 500;
+      }
+      .ppl td small {
+        display: block;
+        font-size: 14px;
+        color: var(--soft);
+      }
+      .ppl .u {
+        background: var(--gold);
+        color: #2b0618;
+        border-radius: 5px;
+        padding: 2px 8px;
+        font-weight: 700;
+        font-size: 14px;
+        display: inline-block;
+      }
+      .err {
+        color: #b00f4d;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .call {
+        background: #ffe6ef;
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 15px;
+      }
+      @media (max-width: 820px) {
+        .demo {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .dev {
+          max-width: 350px;
+          width: 100%;
+          margin: auto;
+        }
+      }
+      @media (max-width: 480px) {
+        table {
+          font-size: 15px;
+        }
+        th {
+          font-size: 13px;
+        }
+        .row {
+          grid-template-columns: 104px minmax(0, 1fr) 48px;
+          gap: 9px;
+          font-size: 15px;
+          line-height: 1.2;
+        }
+      }
+    </style>
+    <section class="band" id="demo">
+      <div class="in">
+        <h2>See it work: claim a coupon, then redeem it</h2>
+        <p class="lead">
+          Pick one of the three activities and follow the buttons on the phone.
+          The tracking numbers move as you go.
+        </p>
+        <div class="tabs" id="tabs"></div>
+        <div class="demo">
+          <div class="dev">
+            <div class="roles" id="roles"></div>
+            <div class="phone">
+              <div class="scr" id="scr" aria-live="polite"></div>
+            </div>
+          </div>
+          <div>
+            <div class="why" id="why"></div>
+            <div class="fun">
+              <h3 id="fh"></h3>
+              <div id="fun"></div>
+              <div id="src"></div>
+              <div class="tot">
+                <span class="n" id="tn"></span><span id="tt"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ppl">
+          <h3>Person by person</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Visitor</th>
+                <th>Came from</th>
+                <th>Coupon</th>
+              </tr>
+            </thead>
+            <tbody id="ppl"></tbody>
+          </table>
+          <p class="small" style="margin-top: 14px">
+            Offers, vendors, names and starting numbers are samples. Nothing
+            typed here is sent or stored anywhere.
+            <button
+              id="reset"
+              style="
+                min-height: 44px;
+                padding: 4px 12px;
+                background: var(--tint);
+                color: var(--ink);
+                font-size: 14px;
+              "
+            >
+              Start again
+            </button>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      .trk {
+        background: var(--tint);
+      }
+      .four {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 22px clamp(18px, 3vw, 40px);
+        margin: 28px 0 40px;
+      }
+      .four h3 {
+        border-top: 6px solid var(--deep);
+        padding-top: 12px;
+      }
+      .four div:last-child h3 {
+        border-color: var(--gold);
+      }
+      .thr {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .thr > div {
+        background: var(--bg);
+        border-radius: 14px;
+        padding: 22px;
+      }
+      .thr dl {
+        margin: 10px 0 0;
+      }
+      .thr dt {
+        font-weight: 700;
+        margin-top: 12px;
+      }
+      .thr dd {
+        margin: 0;
+      }
+      .gate {
+        margin-top: 26px;
+      }
+      @media (max-width: 860px) {
+        .four {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .thr {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 460px) {
+        .four {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+    <section class="band trk">
+      <div class="in">
+        <h2>How all three activities are tracked</h2>
+        <p class="lead">
+          Every place gets its own QR code. They look alike, but each one
+          carries the name of its newspaper, college or desk, so every number
+          has a source.
+        </p>
+        <div class="four">
+          <div>
+            <h3>QR scans</h3>
+            <p>
+              Counted when the coupon page opens, even if the form is never
+              filled.
+            </p>
+          </div>
+          <div>
+            <h3>Registrations</h3>
+            <p>
+              Counted when a visitor enters name and mobile number and gets a
+              coupon.
+            </p>
+          </div>
+          <div>
+            <h3>Coupons redeemed</h3>
+            <p>
+              Counted when the vendor marks the coupon used. Each code works
+              once.
+            </p>
+          </div>
+          <div>
+            <h3>Actual footfall</h3>
+            <p>The vendor enters how many people came with that coupon.</p>
+          </div>
+        </div>
+        <div class="thr">
+          <div>
+            <h3>Newspaper flyers</h3>
+            <dl>
+              <dt>Separate QR for</dt>
+              <dd>Each newspaper and each area</dd>
+              <dt>What it tells you</dt>
+              <dd>
+                Which newspaper brings people to the mall, and which only gets
+                scans
+              </dd>
+              <dt>How footfall counts</dt>
+              <dd>Everyone who comes with the coupon holder</dd>
+            </dl>
+          </div>
+          <div>
+            <h3>College outreach</h3>
+            <dl>
+              <dt>Separate QR for</dt>
+              <dd>Each college, and each volunteer if you want</dd>
+              <dt>What it tells you</dt>
+              <dd>Which college and which volunteer bring the most visits</dd>
+              <dt>How footfall counts</dt>
+              <dd>Two people for every couple offer redeemed</dd>
+            </dl>
+          </div>
+          <div>
+            <h3>Social media check-in</h3>
+            <dl>
+              <dt>Separate QR for</dt>
+              <dd>The help desk, scanned after staff see the post</dd>
+              <dt>What it tells you</dt>
+              <dd>How many visitors posted, and how many came back</dd>
+              <dt>How footfall counts</dt>
+              <dd>
+                Shown separately. This visitor is already in the mall, so the
+                coupon works from the next visit and only that return is counted
+              </dd>
+            </dl>
+          </div>
+        </div>
+        <p class="gate">
+          <b>Total mall footfall:</b> these numbers cover visitors who came with
+          a coupon. Security's daily gate count can be entered in the same
+          dashboard, to compare days before and after the campaign.
+        </p>
+      </div>
+    </section>
+
+    <style>
+      .grow {
+        background: var(--pink);
+      }
+      .gl {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 30px clamp(22px, 4vw, 52px);
+        margin-top: 30px;
+      }
+      .gl h3 {
+        margin-bottom: 5px;
+      }
+      @media (max-width: 820px) {
+        .gl {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 560px) {
+        .gl {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 22px;
+        }
+      }
+    </style>
+    <section class="band grow">
+      <div class="in">
+        <h2>Why this brings more people in</h2>
+        <div class="gl">
+          <div>
+            <h3>The reward is inside the mall</h3>
+            <p>
+              Claiming takes under a minute at home. Using it needs a visit.
+            </p>
+          </div>
+          <div>
+            <h3>An expiry date creates a reason to come now</h3>
+            <p>A coupon that ends in 7 days gives people a date to act on.</p>
+          </div>
+          <div>
+            <h3>Quiet days can be filled</h3>
+            <p>
+              Make an offer valid Monday to Thursday only, so it adds visits
+              where the mall needs them.
+            </p>
+          </div>
+          <div>
+            <h3>One coupon brings more than one person</h3>
+            <p>
+              The college couple offer needs two people present. Families come
+              along with flyer coupons.
+            </p>
+          </div>
+          <div>
+            <h3>Every visit can start the next one</h3>
+            <p>
+              The check-in coupon works from the next trip, so today's visitor
+              has a reason to return.
+            </p>
+          </div>
+          <div>
+            <h3>Visitors do the advertising</h3>
+            <p>
+              Each check-in post shows PINKWALK to that person's own friends,
+              most of them nearby.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      .calc {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(26px, 5vw, 70px);
+        margin-top: 26px;
+        align-items: center;
+      }
+      .calc label {
+        display: block;
+        margin-bottom: 14px;
+        font-weight: 500;
+      }
+      .calc label span {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .calc output {
+        font:
+          700 20px "Baloo 2",
+          sans-serif;
+      }
+      .calc input {
+        width: 100%;
+        height: 32px;
+        accent-color: #e0286f;
+        margin: 0;
+      }
+      .out {
+        background: var(--gold);
+        color: #2b0618;
+        padding: clamp(22px, 3vw, 36px);
+        border-radius: 16px;
+      }
+      .out .n {
+        font-size: clamp(60px, 9vw, 96px);
+        font-weight: 800;
+        line-height: 0.95;
+      }
+      .out ul {
+        list-style: none;
+        padding: 0;
+        margin: 18px 0 0;
+      }
+      .out li {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        border-top: 1.5px solid #2b061840;
+        padding: 8px 0;
+      }
+      .out li b {
+        font:
+          700 20px "Baloo 2",
+          sans-serif;
+      }
+      @media (max-width: 760px) {
+        .calc {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+    <section class="band">
+      <div class="in">
+        <h2>Estimate the footfall from one flyer drop</h2>
+        <p class="lead">
+          These starting values are assumptions, not a forecast. Move them to
+          match your plan; after the first drop, the real rates replace them.
+        </p>
+        <div class="calc">
+          <div id="sl"></div>
+          <div class="out">
+            <div class="n" id="ov"></div>
+            <p>people at the mall</p>
+            <ul id="ol"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      .build {
+        background: var(--tint);
+      }
+      .pt {
+        display: grid;
+        grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+        gap: 4px 32px;
+        padding: 18px 0;
+        border-top: 2px solid var(--line);
+      }
+      .pt:first-of-type {
+        margin-top: 24px;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px clamp(24px, 5vw, 64px);
+        margin-top: 36px;
+      }
+      .two ul {
+        margin: 8px 0 0;
+        padding-left: 20px;
+      }
+      .two li {
+        margin: 5px 0;
+      }
+      @media (max-width: 680px) {
+        .pt,
+        .two {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+    <section class="band build">
+      <div class="in">
+        <h2>What we will build</h2>
+        <p class="lead">
+          One small website covers all three activities. Visitors have no app to
+          install.
+        </p>
+        <div class="pt">
+          <h3>QR codes by source</h3>
+          <p>
+            Separate QR codes for the three activities, with a new one whenever
+            you add a newspaper, area, college or volunteer.
+          </p>
+        </div>
+        <div class="pt">
+          <h3>Coupon form</h3>
+          <p>
+            Name and mobile number, then a unique coupon code with the vendor,
+            offer and expiry date. One number gets one coupon; entering it again
+            shows the same coupon.
+          </p>
+        </div>
+        <div class="pt">
+          <h3>Vendor page</h3>
+          <p>
+            Opens on any phone with a PIN. Enter the code, see the visitor and
+            offer, check the number with a missed call, enter how many people
+            came and mark the coupon used.
+          </p>
+        </div>
+        <div class="pt">
+          <h3>Tracking dashboard</h3>
+          <p>
+            Scans, registrations, redemptions and footfall for each activity and
+            source, a person-by-person list with filters, and a place for the
+            daily gate count.
+          </p>
+        </div>
+        <div class="two">
+          <div>
+            <h3>Optional add-ons</h3>
+            <ul>
+              <li>OTP check of the mobile number by SMS or WhatsApp</li>
+              <li>Coupon and reminder messages on WhatsApp</li>
+              <li>Hindi version of the coupon form</li>
+              <li>Separate login for each vendor</li>
+              <li>Online approval of check-in posts</li>
+              <li>Excel download</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What to know up front</h3>
+            <ul>
+              <li>
+                Without OTP, a wrong number can still claim a coupon. The missed
+                call at the counter stops it from being used.
+              </li>
+              <li>
+                Visitors must bring the phone they registered with. This will be
+                printed on the coupon.
+              </li>
+              <li>
+                Domain name, printing, and any OTP or WhatsApp message charges
+                are separate.
+              </li>
+              <li>
+                Phone numbers are visible only after login. Marketing messages
+                go only to visitors who agree to them.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      .ask {
+        background: var(--gold);
+        color: #2b0618;
+      }
+      .ask ol {
+        margin: 22px 0 0;
+        padding-left: 24px;
+        columns: 2;
+        column-gap: 56px;
+      }
+      .ask li {
+        break-inside: avoid;
+        padding: 0 0 14px 4px;
+      }
+      .ask li::marker {
+        font-weight: 700;
+      }
+      @media (max-width: 680px) {
+        .ask ol {
+          columns: 1;
+        }
+      }
+    </style>
+    <section class="band ask">
+      <div class="in">
+        <h2>Decisions we need from PINKWALK</h2>
+        <ol>
+          <li>
+            <b>The offer.</b> What does each activity give, and which vendors
+            will honour it?
+          </li>
+          <li>
+            <b>One coupon per person.</b> One in total, or one for each
+            activity?
+          </li>
+          <li>
+            <b>Validity.</b> How many days, on which days, and is there a
+            minimum bill?
+          </li>
+          <li>
+            <b>Checking point.</b> One help desk, or every vendor's own counter?
+          </li>
+          <li>
+            <b>Couple offer.</b> Must both people register, or is one enough for
+            two?
+          </li>
+          <li>
+            <b>Free trials at colleges.</b> What will students try, and where?
+          </li>
+          <li>
+            <b>Check-in coupon.</b> Is it fine that it works from the next
+            visit?
+          </li>
+          <li>
+            <b>First flyer drop.</b> How many copies, in which newspapers, and
+            on what date?
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+    <script>
+      {
+        const URL_DEMO =
+          "https://claude.ai/artifact/1tUef5JZYE7DY3jFCqZzhP#demo";
+        const $ = (i) => document.getElementById(i),
+          esc = (s) =>
+            String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";"),
+          nf = (n) => Math.round(n).toLocaleString("en-IN");
+        const qr = (t) => {
+          try {
+            const q = qrcode(0, "M");
+            q.addData(t);
+            q.make();
+            return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+          } catch (e) {
+            return '<svg viewBox="0 0 10 10"><path d="M0 0h4v4H0zM6 0h4v4H6zM0 6h4v4H0zM6 6h2v2H6zM8 8h2v2H8z"/></svg>';
+          }
+        };
+        const M = [
+          "QR scans",
+          "Registrations",
+          "Coupons redeemed",
+          "People who came",
+        ];
+        const C = {
+          flyer: {
+            t: "Newspaper flyer",
+            k: "F",
+            off: "₹200 off",
+            sub: "on a bill of ₹999 or more",
+            vendor: "Fashion store",
+            src: ["Newspaper A", "Newspaper B"],
+            min: 1,
+            steps: ["poster", "form", "coupon"],
+          },
+          college: {
+            t: "College outreach",
+            k: "C",
+            off: "Couple offer: 2 for 1",
+            sub: "both people must be present",
+            vendor: "Food court",
+            src: ["College A", "College B"],
+            min: 2,
+            steps: ["poster", "form", "coupon"],
+          },
+          social: {
+            t: "Social check-in",
+            k: "S",
+            off: "Free cold coffee",
+            sub: "on your next visit",
+            vendor: "Café",
+            src: ["Help desk"],
+            min: 1,
+            steps: ["post", "poster", "form", "coupon"],
+          },
+        };
+        const VIS = ["Riya Sharma", "Aman Verma", "Sana Ali", "Dev Soni"];
+        const guest = (i) => ({
+          name: VIS[i % 4],
+          mob: "70000 " + String(i + 1).padStart(5, "0"),
+        });
+        const fresh = () => ({
+          v: 2,
+          c: "flyer",
+          role: "v",
+          step: 0,
+          vi: 0,
+          ...guest(0),
+          src: 0,
+          party: 2,
+          code: "",
+          st: "",
+          err: "",
+          dup: false,
+          data: {
+            flyer: [
+              [260, 150, 48, 108],
+              [152, 86, 26, 55],
+            ],
+            college: [
+              [120, 92, 33, 66],
+              [68, 50, 18, 36],
+            ],
+            social: [[70, 61, 22, 49]],
+          },
+          ppl: [
+            ["flyer", 0, "Arjun Meena", "70000 00101", "PW-F-8KQ2M", 3],
+            ["flyer", 1, "Neha Jain", "70000 00102", "PW-F-T4XWB", 0],
+            ["flyer", 0, "Farhan Qureshi", "70000 00103", "PW-F-J9RCD", 2],
+            ["college", 0, "Kabir Khan", "70000 00104", "PW-C-M3HVP", 2],
+            ["college", 1, "Pooja Saini", "70000 00105", "PW-C-6ZNEA", 0],
+            ["college", 0, "Tanvi Joshi", "70000 00106", "PW-C-R7YGK", 2],
+            ["social", 0, "Ishaan Gupta", "70000 00107", "PW-S-X5BDT", 0],
+            ["social", 0, "Meera Rathore", "70000 00108", "PW-S-2WFUQ", 2],
+          ].map(([c, src, n, m, code, p]) => ({ c, src, n, m, code, p })),
+        });
+        let S = fresh();
+        const cur = () => C[S.c].steps[S.step],
+          go = (s) => {
+            S.step = C[S.c].steps.indexOf(s);
+          },
+          rec = () => S.ppl.find((x) => x.code === S.code),
+          dig = (s) => s.replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
+        const sum = (c) =>
+          S.data[c].reduce((a, r) => a.map((x, i) => x + r[i]), [0, 0, 0, 0]);
+        const start = (c) => {
+          if (S.code) S.vi++;
+          Object.assign(
+            S,
+            {
+              c,
+              role: "v",
+              step: 0,
+              src: 0,
+              party: 2,
+              code: "",
+              st: "",
+              err: "",
+              dup: false,
+            },
+            guest(S.vi),
+          );
+        };
+        const why = {
+          poster: [
+            "Each QR knows where it was placed",
+            "Change the source on the phone, then scan. The scan is added to that newspaper, college or desk.",
+          ],
+          form: [
+            "Name and mobile number, nothing else",
+            "The scan has already been counted, even if the visitor stops here.",
+          ],
+          post: [
+            "The post comes first",
+            "The visitor shows their photo, video or story at the help desk. Staff check it, then let them scan the QR.",
+          ],
+          coupon: [
+            "A coupon that needs a visit",
+            "It has its own code, vendor and expiry date. The visitor is now in the list below, by name.",
+          ],
+          redeem: [
+            "A missed call checks the number",
+            "The vendor calls the number on the coupon. If the phone in front of them rings, the number is real.",
+          ],
+          call: [
+            "Now count the people",
+            "The vendor enters how many came. That number becomes your actual footfall.",
+          ],
+          ok: [
+            "The visit is now counted",
+            "Scan, registration, redemption and footfall are linked to one source and one person. Try the same coupon again.",
+          ],
+          no: [
+            "One coupon, one use",
+            "Every used code is remembered, so copies and screenshots are refused.",
+          ],
+          bad: [
+            "A wrong number gets nothing",
+            "The coupon stays unused and the visit is not counted.",
+          ],
+          wait: [
+            "The vendor side",
+            "Vendors see this on their own phone. Claim a coupon on the visitor phone first.",
+          ],
+        };
+        const selfie = `<svg viewBox="0 0 280 150" aria-hidden="true"><path fill="#ff9dbf" d="M0 0h280v150H0z"/><path fill="#c2145a" d="M30 150V52h70V30h80v22h70v98z"/><path fill="#ffc61a" d="M48 74h36v24H48zM196 74h36v24h-36zM112 50h56v16h-56z"/><path fill="#2b0618" d="M112 150V98a28 28 0 0 1 56 0v52z"/><circle cx="124" cy="104" r="15" fill="#e8b08e"/><path fill="#fff" d="M98 150q2-30 26-30t26 30z"/><circle cx="160" cy="108" r="14" fill="#c98a66"/><path fill="#ffe6ef" d="M136 150q2-26 24-26t24 26z"/></svg>`;
+        const post = `<div class="post">${selfie}<p>Checked in at <b>PINKWALK, Jagatpura</b></p></div>`;
+        const visitor = () => {
+          const c = C[S.c],
+            s = cur();
+          if (s === "post")
+            return `<div class="off">Post, then get a coupon</div>${post}<p class="g">Photo, video or story. Show it at the help desk.</p><button data-a="staff">Show the post to staff</button>`;
+          if (s === "poster")
+            return `<div class="poster"><div class="off">${c.off}</div>${c.sub}<div class="qr">${qr("PINKWALK-DEMO-" + S.c + "-" + S.src)}</div><b>Scan to claim</b></div>${c.src.length > 1 ? `<label>This QR is placed in<select id="src-pick">${c.src.map((o, i) => `<option value="${i}"${i === S.src ? " selected" : ""}>${o}</option>`).join("")}</select></label>` : '<p class="g">This QR stays at the help desk.</p>'}<button data-a="scan">Scan this QR</button>`;
+          if (s === "form")
+            return `<div class="off">${c.off}</div><p class="g">${c.sub}</p><label>Your name<input id="name" value="${esc(S.name)}" autocomplete="off"></label><label>Mobile number<input id="mob" inputmode="tel" value="${esc(S.mob)}" autocomplete="off"></label>${S.err ? `<p class="err" role="alert">${S.err}</p>` : ""}<label class="ck"><input type="checkbox" id="ck">Also send me future PINKWALK offers</label><button data-a="claim">Get my coupon</button>`;
+          const r = rec();
+          return `${S.dup ? '<p class="err">This number already has a coupon. Here it is again.</p>' : ""}<div class="cpn"><div><div class="off">${c.off}</div>${c.sub}<br><b>${c.vendor}</b></div><div><div class="qr">${qr(S.code)}</div><strong>${S.code}</strong><br>${r.p ? "Used" : "Valid 7 days, one use"}</div></div><p class="g">${r.p ? "Thank you for visiting." : "Bring this same phone with you."}</p>${r.p ? '<button data-a="again">Next visitor</button>' : `<button data-a="staff">${S.c === "social" ? "Come back and show it" : "Show it at the mall"}</button>`}`;
+        };
+        const staff = () => {
+          const c = C[S.c],
+            s = cur();
+          if (s === "post")
+            return `<div class="off">Check the post</div>${post}<p class="g">Is PINKWALK tagged and the post live?</p><button data-a="approve">Yes, let them scan the QR</button>`;
+          if (s !== "coupon")
+            return `<div class="off">Enter a coupon code</div><p class="g">No coupon has been shown yet.</p><button data-a="visitor">Go to the visitor phone</button>`;
+          const r = rec();
+          if (S.st === "no" || (r.p && S.st !== "ok"))
+            return `<div class="res no"><div class="off">Already used</div>${S.code} was used earlier. Do not give the offer.</div><button data-a="again">Next visitor</button>`;
+          if (S.st === "ok")
+            return `<div class="res ok"><div class="off">Coupon used</div>${c.off}<br>${r.p} ${r.p === 1 ? "person" : "people"} counted</div><button data-a="retry">Try the same coupon again</button><button data-a="again">Next visitor</button>`;
+          if (S.st === "bad")
+            return `<div class="res no"><div class="off">Number not matched</div>Do not give the offer. The coupon is still unused.</div><button data-a="again">Next visitor</button>`;
+          const card = `<div class="cpn"><div><strong>${c.off}</strong><br>${c.vendor}</div><div><strong>${esc(r.n)}</strong><br>${esc(r.m)}<br>${S.code}, not used yet</div></div>`;
+          if (S.st !== "call")
+            return `<div class="off">Valid coupon</div>${card}<p class="g">Check that the number belongs to this visitor.</p><button data-a="call">Call ${esc(r.m)}</button>`;
+          return `${card}<div class="call">Calling ${esc(r.m)}. Is the visitor's phone ringing?</div><div class="stp"><span>People who came</span><span><button data-a="less" aria-label="One fewer">−</button><b>${S.party}</b><button data-a="more" aria-label="One more">+</button></span></div><button data-a="redeem">It rang, mark as used</button><button data-a="refuse">It did not ring</button>`;
+        };
+        const draw = () => {
+          const c = C[S.c],
+            s = cur(),
+            d = sum(S.c);
+          $("tabs").innerHTML = Object.entries(C)
+            .map(
+              ([k, v]) =>
+                `<button data-c="${k}" aria-pressed="${k === S.c}">${v.t}</button>`,
+            )
+            .join("");
+          $("roles").innerHTML = [
+            ["v", "Visitor phone"],
+            ["s", "Vendor phone"],
+          ]
+            .map(
+              ([k, t]) =>
+                `<button data-r="${k}" aria-pressed="${k === S.role}">${t}</button>`,
+            )
+            .join("");
+          $("scr").className = "scr" + (S.role === "s" ? " staff" : "");
+          $("scr").innerHTML =
+            `<div class="top">PINKWALK<small>${S.role === "s" ? "Vendor page" : "Demo"}</small></div><div class="bd">${S.role === "s" ? staff() : visitor()}</div>`;
+          $("scr").scrollTop = 0;
+          const w =
+            why[
+              S.role === "s"
+                ? s === "post"
+                  ? "post"
+                  : s === "coupon"
+                    ? S.st || (rec().p ? "no" : "redeem")
+                    : "wait"
+                : s
+            ];
+          $("why").innerHTML = `<h3>${w[0]}</h3><p>${w[1]}</p>`;
+          $("fh").textContent = "Live tracking: " + c.t.toLowerCase();
+          if (!$("fun").children.length)
+            $("fun").innerHTML = M.map(
+              (t) =>
+                `<div class="row"><span>${t}</span><div><i></i></div><span class="n"></span></div>`,
+            ).join("");
+          const mx = Math.max(...d);
+          [...$("fun").children].forEach((r, i) => {
+            r.querySelector("i").style.width = (d[i] / mx) * 100 + "%";
+            r.querySelector(".n").textContent = nf(d[i]);
+          });
+          $("src").innerHTML =
+            c.src.length > 1
+              ? `<table><thead><tr><th>By source</th><th>Scans</th><th>Registered</th><th>Redeemed</th><th>People</th></tr></thead><tbody>${c.src.map((n, i) => `<tr><td>${n}</td>${S.data[S.c][i].map((x) => `<td>${nf(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>`
+              : "";
+          $("tn").textContent = nf(
+            S.c === "social" ? d[3] : sum("flyer")[3] + sum("college")[3],
+          );
+          $("tt").textContent =
+            S.c === "social"
+              ? "people on return visits with a check-in coupon, kept separate from new footfall"
+              : "people brought to the mall by flyers and colleges together";
+          $("ppl").innerHTML = S.ppl
+            .filter((x) => x.c === S.c)
+            .slice(0, 5)
+            .map(
+              (x) =>
+                `<tr><td><b>${esc(x.n)}</b><small>${esc(x.m)}</small></td><td>${c.src[x.src]}<small>${c.vendor}</small></td><td>${x.p ? `<span class="u">Used</span><small>${x.p} ${x.p === 1 ? "person" : "people"}</small>` : `Not used yet<small>${x.code}</small>`}</td></tr>`,
+            )
+            .join("");
+        };
+        const act = {
+          approve() {
+            S.role = "v";
+            go("poster");
+          },
+          scan() {
+            S.data[S.c][S.src][0]++;
+            go("form");
+          },
+          claim() {
+            const m = dig(S.mob);
+            S.err = !S.name.trim()
+              ? "Please enter your name."
+              : !/^[6-9]\d{9}$/.test(m)
+                ? "Enter a 10-digit number that starts with 6, 7, 8 or 9."
+                : "";
+            if (S.err) return;
+            const old = S.ppl.find((x) => x.c === S.c && dig(x.m) === m);
+            if (old) {
+              S.code = old.code;
+              S.dup = true;
+            } else {
+              const a = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+              S.code =
+                "PW-" +
+                C[S.c].k +
+                "-" +
+                Array.from(
+                  { length: 5 },
+                  () => a[(Math.random() * a.length) | 0],
+                ).join("");
+              S.data[S.c][S.src][1]++;
+              S.ppl.unshift({
+                c: S.c,
+                src: S.src,
+                n: S.name.trim(),
+                m: m.slice(0, 5) + " " + m.slice(5),
+                code: S.code,
+                p: 0,
+              });
+            }
+            go("coupon");
+          },
+          staff() {
+            S.role = "s";
+          },
+          visitor() {
+            S.role = "v";
+          },
+          call() {
+            S.st = "call";
+          },
+          refuse() {
+            S.st = "bad";
+          },
+          less() {
+            S.party = Math.max(C[S.c].min, S.party - 1);
+          },
+          more() {
+            S.party = Math.min(20, S.party + 1);
+          },
+          redeem() {
+            const r = rec(),
+              d = S.data[S.c][r.src];
+            d[2]++;
+            d[3] += S.party;
+            r.p = S.party;
+            S.st = "ok";
+          },
+          retry() {
+            S.st = "no";
+          },
+          again() {
+            start(S.c);
+          },
+        };
+        document.addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (!b) return;
+          const { a, c, r } = b.dataset;
+          if (a) act[a]();
+          else if (c) start(c);
+          else if (r) S.role = r;
+          else if (b.id === "reset") S = fresh();
+          else return;
+          draw();
+          const q = a
+            ? `[data-a="${a}"]`
+            : c
+              ? `[data-c="${c}"]`
+              : r
+                ? `[data-r="${r}"]`
+                : "";
+          (
+            (q && document.querySelector(q)) ||
+            $("scr").querySelector("button")
+          )?.focus({ preventScroll: true });
+        });
+        $("scr").addEventListener("input", (e) => {
+          const t = e.target;
+          if (t.id === "name" || t.id === "mob") S[t.id] = t.value;
+        });
+        $("scr").addEventListener("change", (e) => {
+          if (e.target.id === "src-pick") {
+            S.src = +e.target.value;
+            draw();
+            $("src-pick").focus({ preventScroll: true });
+          }
+        });
+        $("heroqr").innerHTML = qr(URL_DEMO);
+        const F = [
+          ["fl", "Flyers distributed", 1000, 50000, 1000, 10000, (v) => nf(v)],
+          ["sc", "Readers who scan", 0.5, 10, 0.5, 2, (v) => v + "%"],
+          ["cl", "Scanners who claim", 10, 90, 5, 50, (v) => v + "%"],
+          ["vi", "Claimers who visit", 5, 90, 5, 40, (v) => v + "%"],
+          ["pp", "People per visit", 1, 5, 0.5, 2.5, (v) => v],
+          [
+            "co",
+            "Cost per flyer, printed and delivered",
+            0.5,
+            10,
+            0.5,
+            2,
+            (v) => "₹" + v,
+          ],
+        ];
+        $("sl").innerHTML = F.map(
+          ([i, t, a, b, s, v]) =>
+            `<label><span>${t}<output id="o${i}"></output></span><input type="range" id="${i}" min="${a}" max="${b}" step="${s}" value="${v}"></label>`,
+        ).join("");
+        const calc = () => {
+          const v = {};
+          F.forEach(([i, , , , , , f]) => {
+            v[i] = +$(i).value;
+            $("o" + i).textContent = f(v[i]);
+          });
+          const sc = (v.fl * v.sc) / 100,
+            cl = (sc * v.cl) / 100,
+            vi = (cl * v.vi) / 100,
+            p = vi * v.pp,
+            co = v.fl * v.co;
+          $("ov").textContent = nf(p);
+          $("ol").innerHTML = [
+            ["QR scans", nf(sc)],
+            ["Coupons claimed", nf(cl)],
+            ["Coupons redeemed", nf(vi)],
+            ["Flyer cost", "₹" + nf(co)],
+            ["Flyer cost per visitor", p ? "₹" + nf(co / p) : "–"],
+          ]
+            .map(([a, b]) => `<li>${a}<b>${b}</b></li>`)
+            .join("");
+        };
+        $("sl").addEventListener("input", calc);
+        const boot = (d) => {
+          if (d && d.S && d.S.v === 2 && C[d.S.c]) {
+            S = d.S;
+            for (const i in d.f || {}) if ($(i)) $(i).value = d.f[i];
+          }
+          draw();
+          calc();
+        };
+        const hot = window.claude && window.claude.hot;
+        if (hot && hot.snapshot)
+          hot.snapshot(() => ({
+            S,
+            f: Object.fromEntries(F.map(([i]) => [i, $(i).value])),
+          }));
+        draw();
+        calc();
+        if (hot && hot.ready) hot.ready(boot);
+        if (location.hash === "#demo") $("demo").scrollIntoView();
+      }
+    </script>
+  </body>
+</html>
